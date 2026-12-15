@@ -11,7 +11,7 @@ window.JDT_WEB = {
 
   // Formulario de sugerencias (Google Forms, Tally…). Ejemplo:
   // 'https://forms.gle/xxxxxxxx'
-  sugerencias: '',
+  sugerencias: 'https://docs.google.com/forms/d/e/1FAIpQLScEVEzDZOSL8Ow9fAmPNgw-lKpTeuD43Dm2tep_EN145WxW-A/viewform',
 
   // Página para donar (PayPal, Ko-fi, Buy Me a Coffee…). Ejemplo:
   // 'https://www.paypal.com/donate/?hosted_button_id=XXXX'  o  'https://ko-fi.com/tuusuario'
