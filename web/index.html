@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JDTheater · Letras, Biblia y pantallas para tu iglesia</title>
+<meta name="description" content="JDTheater: programa gratuito para proyectar letras, la Biblia, videos y presentaciones en la iglesia. Varias pantallas, monitor del predicador, control desde el teléfono.">
+<meta property="og:title" content="JDTheater">
+<meta property="og:description" content="Letras, Biblia, medios y pantallas para iglesias y eventos. Gratis.">
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" href="icono.svg">
+<style>
+  :root {
+    --fondo: #0b0d12; --fondo2: #10131b; --panel: #151922; --panel2: #1d2230; --borde: #262c3b;
+    --texto: #e8ebf2; --tenue: #9aa3b8; --acento: #4f7cff; --oro: #ffc94d; --oro2: #ffe7a3; --vivo: #e5484d;
+    --radio: 16px; --ancho: 1120px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+  body { margin: 0; background: var(--fondo); color: var(--texto); font: 17px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+  a { color: inherit; }
+  img { max-width: 100%; }
+  .contenedor { width: min(var(--ancho), 100% - 40px); margin: 0 auto; }
+  section { padding: 90px 0; }
+  h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.15; margin: 0 0 14px; letter-spacing: -.01em; }
+  .antetitulo { color: var(--oro); font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 10px; }
+  .intro { color: var(--tenue); font-size: 19px; max-width: 680px; margin: 0 0 44px; }
+  .centro { text-align: center; } .centro .intro { margin-left: auto; margin-right: auto; }
+
+  /* logo */
+  .logo { display: inline-flex; align-items: baseline; font-size: 22px; line-height: 1; text-decoration: none; white-space: nowrap; }
+  .logo .ico { width: 34px; height: 34px; border-radius: 9px; margin-right: 10px; align-self: center; box-shadow: 0 2px 12px rgba(255,201,77,.18); }
+  .logo b { font-weight: 800; margin-right: .3em; }
+  .logo span { font-weight: 300; letter-spacing: .2em; color: #d7dcec; display: inline-flex; align-items: baseline; }
+  .logo .a { height: .78em; margin: 0 .2em 0 .02em; filter: drop-shadow(0 0 6px rgba(255,215,106,.5)); }
+
+  /* botones */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 24px; border-radius: 12px;
+    font: inherit; font-weight: 700; text-decoration: none; border: 1px solid var(--borde); background: var(--panel2); color: var(--texto);
+    cursor: pointer; transition: transform .15s, filter .15s, background .15s; }
+  .btn:hover { transform: translateY(-2px); filter: brightness(1.12); }
+  .btn.oro { background: linear-gradient(180deg, #ffd66e, #f3b52f); color: #1a1405; border-color: #f3b52f; box-shadow: 0 8px 30px rgba(255,201,77,.25); }
+  .btn.azul { background: var(--acento); border-color: var(--acento); color: #fff; }
+  .btn.grande { padding: 16px 30px; font-size: 19px; }
+  .btn.pronto { opacity: .55; cursor: default; transform: none; filter: none; }
+
+  /* barra */
+  .barra { position: sticky; top: 0; z-index: 10; background: rgba(11,13,18,.82); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,.06); }
+  .barra .contenedor { display: flex; align-items: center; gap: 28px; height: 64px; }
+  .barra nav { display: flex; gap: 22px; margin-left: auto; font-size: 15px; }
+  .barra nav a { text-decoration: none; color: var(--tenue); } .barra nav a:hover { color: var(--texto); }
+  .barra .btn { padding: 8px 16px; font-size: 15px; }
+  @media (max-width: 820px) { .barra nav { display: none; } .barra .btn { margin-left: auto; } }
+
+  /* portada */
+  .portada { position: relative; overflow: hidden; padding: 80px 0 100px;
+    background: radial-gradient(ellipse 70% 60% at 50% -10%, rgba(255,201,77,.16), transparent 60%), radial-gradient(ellipse 60% 50% at 85% 30%, rgba(79,124,255,.14), transparent 60%); }
+  .portada .contenedor { display: grid; grid-template-columns: 1fr 1.25fr; gap: 56px; align-items: center; }
+  .portada h1 { font-size: clamp(38px, 5.4vw, 62px); line-height: 1.05; margin: 0 0 20px; letter-spacing: -.02em; }
+  .portada h1 em { font-style: normal; background: linear-gradient(90deg, var(--oro2), var(--oro)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .portada p { color: var(--tenue); font-size: 20px; margin: 0 0 32px; }
+  .acciones { display: flex; gap: 12px; flex-wrap: wrap; }
+  .datos { margin-top: 22px; color: var(--tenue); font-size: 14px; display: flex; gap: 18px; flex-wrap: wrap; }
+  .datos span::before { content: '✓ '; color: var(--oro); font-weight: 700; }
+  @media (max-width: 900px) { .portada .contenedor { grid-template-columns: 1fr; } }
+
+  /* ilustraciones (si hay captura real en /capturas, se usa la captura) */
+  .marco { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid #2c3346; background: #000; box-shadow: 0 30px 80px rgba(0,0,0,.55); aspect-ratio: 16/9; container-type: size; }
+  .marco > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; }
+  .ilus { position: absolute; inset: 0; }
+  .pant { background: radial-gradient(circle at 30% 20%, #3a6186, #0b0b2b 70%); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 6cqh 6cqw; }
+  .pant .letra { font-weight: 700; font-size: 8.6cqh; line-height: 1.22; text-shadow: 0 .05em .2em rgba(0,0,0,.8); }
+  .pant .pie { margin-top: 3cqh; font-size: 3.4cqh; opacity: .7; }
+  .portada .marco { transform: perspective(1400px) rotateY(-8deg) rotateX(2deg); }
+  @media (max-width: 900px) { .portada .marco { transform: none; } }
+
+  .panel-i { background: #0f1117; display: grid; grid-template-rows: 9cqh 1fr; font-size: 3.2cqh; }
+  .panel-i .cab { display: flex; align-items: center; gap: 2cqw; padding: 0 2cqw; background: #151922; border-bottom: 1px solid #262c3b; }
+  .panel-i .cab .px { height: 4.6cqh; border-radius: 1cqh; background: #1d2230; flex: 0 0 auto; padding: 0 1.4cqw; display: flex; align-items: center; color: #b9c0d0; }
+  .panel-i .cab .px.az { background: var(--acento); color: #fff; margin-left: auto; }
+  .panel-i .cuerpo { display: grid; grid-template-columns: 22% 1fr 30%; gap: 1.2cqw; padding: 1.4cqw; min-height: 0; }
+  .panel-i .col { background: #151922; border: 1px solid #262c3b; border-radius: 1.4cqh; padding: 1.2cqw; display: flex; flex-direction: column; gap: 1cqh; min-height: 0; overflow: hidden; }
+  .panel-i .it { padding: .9cqh 1cqw; border-radius: .9cqh; color: #c7cdda; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .panel-i .it.sel { background: #1d2a4d; color: #fff; }
+  .panel-i .dp { background: #1d2230; border: 1px solid #2a3142; border-radius: 1cqh; padding: 1cqh 1cqw; font-size: 2.8cqh; line-height: 1.3; color: #d5dae6; }
+  .panel-i .dp.vivo { border-color: var(--vivo); background: #2a1b20; }
+  .panel-i .dp small { display: block; font-size: 1.6cqh; color: #8a93a8; text-transform: uppercase; letter-spacing: .05em; }
+  .panel-i .mini { aspect-ratio: 16/9; border-radius: 1cqh; border: 2px solid var(--acento); background: radial-gradient(circle at 30% 20%, #3a6186, #0b0b2b 70%); display: flex; align-items: center; justify-content: center; font-size: 1.5cqh; font-weight: 700; text-align: center; padding: 1cqh; }
+  .panel-i .bts { display: grid; grid-template-columns: 1fr 1fr; gap: .8cqh; }
+  .panel-i .bts div { background: #1d2230; border-radius: .9cqh; padding: 1cqh; text-align: center; color: #c7cdda; }
+
+  .mon { background: #000; display: grid; grid-template-rows: auto 1fr auto; padding: 3cqh 3cqw; gap: 2cqh; font-size: 2.6cqh; }
+  .mon .arriba { display: flex; justify-content: space-between; align-items: center; }
+  .mon .hora { font-size: 9cqh; font-weight: 700; line-height: 1; }
+  .mon .msg { background: var(--oro); color: #111; font-weight: 800; border-radius: 1.2cqh; padding: 1.4cqh 2cqw; font-size: 3.6cqh; }
+  .mon .actual { border: 1px solid #333; border-radius: 1.4cqh; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 4.8cqh; font-weight: 700; padding: 2cqh; line-height: 1.25; }
+  .mon .anuncios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2cqw; }
+  .mon .an { background: #11141c; border: 1px solid #262c3b; border-radius: 1.2cqh; padding: 1.4cqh 1.4cqw; font-size: 2.1cqh; line-height: 1.35; color: #c7cdda; }
+  .mon .an b { display: block; color: #fff; font-size: 2.5cqh; }
+  .mon .an.hoy { border-color: var(--oro); box-shadow: 0 0 2cqh rgba(255,201,77,.25); }
+  .mon .an small { color: var(--oro); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: 1.7cqh; }
+
+  .tel { background: radial-gradient(ellipse at center, #1b2338, #07090f); display: flex; align-items: center; justify-content: center; }
+  .tel .cel { width: 78cqw; height: 74cqh; border-radius: 5cqh; background: #0b0d12; border: 1.2cqh solid #222838; box-shadow: 0 2cqh 6cqh rgba(0,0,0,.6);
+    display: grid; grid-template-columns: 1fr 1.1fr; gap: 1.4cqw; padding: 2.4cqh 2.4cqw; font-size: 3.1cqh; }
+  .tel .izq { display: flex; flex-direction: column; gap: 1.6cqh; }
+  .tel .act { background: #151922; border-left: .8cqh solid var(--vivo); border-radius: 1.2cqh; padding: 1.4cqh 1.4cqw; font-weight: 600; line-height: 1.3; }
+  .tel .gr { display: grid; grid-template-columns: 1fr 1.7fr; gap: 1.2cqw; }
+  .tel .gr div, .tel .dos div { border-radius: 1.6cqh; background: #1d2230; text-align: center; padding: 2.6cqh 0; font-weight: 700; }
+  .tel .gr div:last-child { background: var(--acento); }
+  .tel .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2cqw; } .tel .dos div { padding: 1.6cqh 0; font-weight: 600; }
+  .tel .der { display: flex; flex-direction: column; gap: 1.2cqh; }
+  .tel .der .t { border-bottom: 1px solid #262c3b; padding-bottom: 1cqh; color: #c7cdda; display: flex; justify-content: space-around; font-size: 2.6cqh; }
+  .tel .der .d { background: #151922; border: 1px solid #262c3b; border-radius: 1cqh; padding: 1.2cqh 1.2cqw; line-height: 1.3; font-size: 2.7cqh; }
+  .tel .der .d.vivo { border-color: var(--vivo); box-shadow: inset .7cqh 0 0 var(--vivo); }
+
+  .rul { background: radial-gradient(circle at 50% 40%, #233056, #07090f 75%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3cqh; }
+  .rul .t { font-weight: 800; font-size: 6cqh; }
+  .rul .rueda { position: relative; width: 62cqh; height: 62cqh; border-radius: 50%; border: 1.2cqh solid #fff;
+    background: conic-gradient(#e5484d 0 45deg, #ffb224 0 90deg, #3ccf8e 0 135deg, #4f7cff 0 180deg, #a855f7 0 225deg, #ff6fb5 0 270deg, #12b5cb 0 315deg, #f97316 0); transform: rotate(-12deg); box-shadow: 0 2cqh 5cqh rgba(0,0,0,.6); }
+  .rul .rueda::after { content: ''; position: absolute; inset: 42%; border-radius: 50%; background: var(--oro); border: 1cqh solid #fff; }
+  .rul .flecha { width: 0; height: 0; border-left: 3cqh solid transparent; border-right: 3cqh solid transparent; border-top: 5.5cqh solid #fff; margin-bottom: -5.5cqh; z-index: 1; }
+
+  /* funciones */
+  .funciones { background: var(--fondo2); }
+  .rejilla { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 900px) { .rejilla { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .rejilla { grid-template-columns: 1fr; } }
+  .tarjeta { background: var(--panel); border: 1px solid var(--borde); border-radius: var(--radio); padding: 24px; transition: border-color .2s, transform .2s; }
+  .tarjeta:hover { border-color: #3a4258; transform: translateY(-3px); }
+  .tarjeta .ico { font-size: 30px; line-height: 1; margin-bottom: 12px; }
+  .tarjeta h3 { margin: 0 0 6px; font-size: 19px; }
+  .tarjeta p { margin: 0; color: var(--tenue); font-size: 15.5px; }
+
+  /* galería */
+  .galeria { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  @media (max-width: 800px) { .galeria { grid-template-columns: 1fr; } }
+  .galeria figure { margin: 0; }
+  .galeria figcaption { margin-top: 12px; color: var(--tenue); font-size: 15px; }
+  .galeria figcaption b { color: var(--texto); }
+
+  /* pasos */
+  .pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: paso; }
+  @media (max-width: 800px) { .pasos { grid-template-columns: 1fr; } }
+  .paso { background: var(--panel); border: 1px solid var(--borde); border-radius: var(--radio); padding: 26px; position: relative; }
+  .paso::before { counter-increment: paso; content: counter(paso); position: absolute; top: -16px; left: 22px; width: 34px; height: 34px; border-radius: 50%;
+    background: var(--oro); color: #1a1405; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .paso h3 { margin: 6px 0 6px; } .paso p { margin: 0; color: var(--tenue); font-size: 15.5px; }
+
+  /* visión */
+  .vision { background: radial-gradient(ellipse 60% 80% at 50% 0%, rgba(255,201,77,.10), transparent 70%), var(--fondo2); }
+  .vision .texto { max-width: 760px; margin: 0 auto; font-size: 19px; color: #cfd4e0; }
+  .vision blockquote { margin: 34px auto 0; max-width: 760px; font-size: 22px; font-style: italic; color: var(--oro2); text-align: center; }
+  .vision blockquote cite { display: block; margin-top: 6px; font-size: 15px; font-style: normal; color: var(--tenue); }
+
+  /* preguntas */
+  .preguntas { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+  details { background: var(--panel); border: 1px solid var(--borde); border-radius: 12px; padding: 0 20px; }
+  summary { cursor: pointer; padding: 18px 0; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; color: var(--oro); font-size: 22px; line-height: 1; }
+  details[open] summary::after { content: '–'; }
+  details p { margin: 0 0 18px; color: var(--tenue); }
+
+  /* apoyar */
+  .apoyo { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  @media (max-width: 760px) { .apoyo { grid-template-columns: 1fr; } }
+  .apoyo .tarjeta { padding: 34px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+  .apoyo .tarjeta .ico { font-size: 40px; margin: 0; }
+  .apoyo .tarjeta h3 { font-size: 24px; margin: 0; }
+  .apoyo .tarjeta p { font-size: 16.5px; flex: 1; }
+  .apoyo .donar { background: linear-gradient(160deg, #2a2210, var(--panel) 60%); border-color: #4d3f17; }
+
+  /* descarga */
+  .descarga { text-align: center; background: radial-gradient(ellipse 50% 70% at 50% 100%, rgba(79,124,255,.18), transparent 70%); }
+  .descarga .ico-grande { width: 110px; height: 110px; border-radius: 26px; box-shadow: 0 10px 50px rgba(255,201,77,.25); margin-bottom: 18px; }
+  .descarga .nota { color: var(--tenue); font-size: 14px; margin-top: 16px; }
+
+  footer { border-top: 1px solid var(--borde); padding: 34px 0; color: var(--tenue); font-size: 14px; }
+  footer .contenedor { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+  footer .der { margin-left: auto; display: flex; gap: 18px; }
+
+  .aparece { opacity: 0; transform: translateY(18px); transition: opacity .7s, transform .7s; }
+  .aparece.ver { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .aparece { opacity: 1; transform: none; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="logo" href="#"><img class="ico" src="icono.svg" alt=""><b>JD</b><span>THE<img class="a" src="logo-a.svg" alt="A">TER</span></a>
+    <nav>
+      <a href="#funciones">Funciones</a>
+      <a href="#capturas">Cómo se ve</a>
+      <a href="#vision">Visión</a>
+      <a href="#preguntas">Preguntas</a>
+      <a href="#apoyar">Apoyar</a>
+    </nav>
+    <a class="btn oro" data-enlace="descargar" href="#descargar">Descargar</a>
+  </div>
+</header>
+
+<!-- PORTADA -->
+<div class="portada">
+  <div class="contenedor">
+    <div>
+      <h1>Proyecta la alabanza y la Palabra <em>con calidad y en orden.</em></h1>
+      <p>JDTheater muestra letras, la Biblia, videos y presentaciones en las pantallas de tu iglesia. Es sencillo para el voluntario nuevo y lo bastante completo para conciertos y conferencias.</p>
+      <div class="acciones">
+        <a class="btn oro grande" data-enlace="descargar" href="#descargar">⬇ Descargar gratis</a>
+        <a class="btn grande" href="#funciones">Ver qué hace</a>
+      </div>
+      <div class="datos"><span>Gratis para iglesias</span><span>Windows 10 y 11</span><span>En español</span></div>
+    </div>
+    <div class="marco aparece">
+      <img src="capturas/pantalla.jpg" alt="Letra de una canción en la pantalla del público" onerror="this.remove()">
+      <div class="ilus pant">
+        <div class="letra">Eres mi roca, mi refugio y mi canción,<br>Señor, tu amor no cambia, nunca falla</div>
+        <div class="pie">Eres mi roca</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FUNCIONES -->
+<section class="funciones" id="funciones">
+  <div class="contenedor">
+    <div class="antetitulo">Funciones</div>
+    <h2>Todo lo que necesita un culto, en un solo lugar</h2>
+    <p class="intro">Sin programas caros ni complicados. Lo abres, eliges y proyectas.</p>
+    <div class="rejilla">
+      <div class="tarjeta aparece"><div class="ico">🎵</div><h3>Canciones</h3><p>Pega la letra y se divide sola en diapositivas. El nombre de la canción aparece pequeño abajo.</p></div>
+      <div class="tarjeta aparece"><div class="ico">📖</div><h3>Biblia</h3><p>Escribe “Juan 3:16” o “Sal 23” y listo. Incluye la Reina-Valera 1909, y puedes agregar otras versiones.</p></div>
+      <div class="tarjeta aparece"><div class="ico">🎞</div><h3>Fotos, videos y presentaciones</h3><p>Imágenes, videos, PDF, PowerPoint y presentaciones de Canva. Se usan desde donde están, sin copiarlos.</p></div>
+      <div class="tarjeta aparece"><div class="ico">🖥</div><h3>Varias pantallas</h3><p>Una para el público, otra para el streaming… cada una con lo suyo. Se abren solas en su monitor o proyector.</p></div>
+      <div class="tarjeta aparece"><div class="ico">🎤</div><h3>Monitor del predicador</h3><p>Hora, lo que está en pantalla, avisos del equipo (“Quedan 5 minutos”) y los anuncios de la semana.</p></div>
+      <div class="tarjeta aparece"><div class="ico">📱</div><h3>Control desde el teléfono</h3><p>Pasa diapositivas, busca canciones y manda avisos desde el celular, también acostado. Compatible con Stream Deck.</p></div>
+      <div class="tarjeta aparece"><div class="ico">✎</div><h3>Textos y anuncios</h3><p>Escribe cualquier mensaje para el público, o arma la agenda de la semana con fecha, hora, lugar y encargados.</p></div>
+      <div class="tarjeta aparece"><div class="ico">🎡</div><h3>Ruleta y cronómetro</h3><p>Ruleta para rifas y turnos, y cuenta regresiva antes de empezar. Todo personalizable.</p></div>
+      <div class="tarjeta aparece"><div class="ico">⏺</div><h3>Música y grabación</h3><p>Música de fondo que se desvanece suave, y graba el audio de la prédica para compartirla.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPTURAS -->
+<section id="capturas">
+  <div class="contenedor">
+    <div class="antetitulo">Cómo se ve</div>
+    <h2>Claro para quien lo usa, bonito para quien lo ve</h2>
+    <p class="intro">El panel tiene todo a la vista. Lo que se envía a cada pantalla se ve en vivo.</p>
+    <div class="galeria">
+      <figure class="aparece">
+        <div class="marco">
+          <img src="capturas/panel.jpg" alt="Panel de JDTheater" onerror="this.remove()">
+          <div class="ilus panel-i">
+            <div class="cab"><b style="color:#fff">JD</b><span style="letter-spacing:.2em;color:#d7dcec">THEΛTER</span><div class="px" style="margin-left:auto">✨ Extras</div><div class="px">⏺ Grabar</div><div class="px">📱 Teléfono</div><div class="px az">▶ Abrir pantallas</div></div>
+            <div class="cuerpo">
+              <div class="col"><div class="it">Canción de ejemplo</div><div class="it sel">Eres mi roca</div><div class="it">Venimos a adorarte</div><div class="it">¡Santo! ¡Santo! ¡Santo!</div></div>
+              <div class="col"><div class="dp"><small>Estrofa 1</small>Cuando sale el sol de la mañana…</div><div class="dp vivo"><small>Coro</small>Eres mi roca, mi refugio y mi canción…</div><div class="dp"><small>Estrofa 2</small>En la tormenta tú me sostienes…</div></div>
+              <div class="col"><div class="mini">Eres mi roca, mi refugio…</div><div class="bts"><div>◀ Anterior</div><div>Siguiente ▶</div><div>Quitar</div><div>Negro</div></div></div>
+            </div>
+          </div>
+        </div>
+        <figcaption><b>El panel.</b> Canciones a la izquierda, diapositivas en medio y las pantallas en vivo a la derecha.</figcaption>
+      </figure>
+      <figure class="aparece">
+        <div class="marco">
+          <img src="capturas/monitor.jpg" alt="Monitor del predicador" onerror="this.remove()">
+          <div class="ilus mon">
+            <div class="arriba"><div class="hora">10:42</div><div style="color:#9aa3b8">JDTHEΛTER · Monitor</div></div>
+            <div style="display:grid;grid-template-rows:auto 1fr;gap:2cqh;min-height:0"><div class="msg">Quedan 5 minutos</div><div class="actual">Eres mi roca, mi refugio y mi canción</div></div>
+            <div class="anuncios">
+              <div class="an hoy"><small>Hoy · lunes</small><b>Ensayo de alabanza</b>7:00 p.m. · Salón 2</div>
+              <div class="an"><small>Jueves</small><b>Estudio bíblico</b>7:00 p.m.</div>
+              <div class="an"><small>Domingo 20</small><b>Culto dominical</b>Dirige: Ana · Predica: Pr. Luis</div>
+            </div>
+          </div>
+        </div>
+        <figcaption><b>El monitor del escenario.</b> Hora, avisos del equipo y la agenda de la semana.</figcaption>
+      </figure>
+      <figure class="aparece">
+        <div class="marco">
+          <img src="capturas/telefono.jpg" alt="Control desde el teléfono" onerror="this.remove()">
+          <div class="ilus tel"><div class="cel">
+            <div class="izq"><div class="act">Eres mi roca, mi refugio y mi canción…</div><div class="gr"><div>◀</div><div>Siguiente ▶</div></div><div class="dos"><div>✕ Quitar texto</div><div>⬛ Negro</div></div><div class="dos"><div style="grid-column:1/-1">⏺ Grabar prédica</div></div></div>
+            <div class="der"><div class="t"><span>📜 Diapositivas</span><span>🔎 Buscar</span><span>💬 Aviso</span></div><div class="d">Cuando sale el sol de la mañana…</div><div class="d vivo">Eres mi roca, mi refugio…</div><div class="d">En la tormenta tú me sostienes…</div></div>
+          </div></div>
+        </div>
+        <figcaption><b>Desde el teléfono.</b> Con el mismo Wi-Fi y un código QR. También funciona en horizontal.</figcaption>
+      </figure>
+      <figure class="aparece">
+        <div class="marco">
+          <img src="capturas/ruleta.jpg" alt="Ruleta en pantalla" onerror="this.remove()">
+          <div class="ilus rul"><div class="t">¿Quién ora hoy?</div><div class="flecha"></div><div class="rueda"></div></div>
+        </div>
+        <figcaption><b>Extras.</b> Ruleta para rifas y turnos, y cronómetro para empezar a tiempo.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO EMPEZAR -->
+<section class="funciones">
+  <div class="contenedor">
+    <div class="antetitulo">Cómo empezar</div>
+    <h2>Listo en tres pasos</h2>
+    <p class="intro">No necesitas saber de computadoras.</p>
+    <div class="pasos">
+      <div class="paso aparece"><h3>Descárgalo e instálalo</h3><p>No pide permisos de administrador. Queda un acceso en el escritorio.</p></div>
+      <div class="paso aparece"><h3>Conecta el proyector</h3><p>JDTheater lo detecta y abre la pantalla del público ahí, a pantalla completa.</p></div>
+      <div class="paso aparece"><h3>Elige y proyecta</h3><p>Toca una canción o escribe un pasaje. Pasa con las flechas, el teléfono o un control.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIÓN -->
+<section class="vision" id="vision">
+  <div class="contenedor">
+    <div class="centro"><div class="antetitulo">Nuestra visión</div><h2>Tecnología que sirve y no distrae</h2></div>
+    <div class="texto aparece">
+      <p>JDTheater nace para que cualquier iglesia, grande o pequeña, pueda proyectar con calidad profesional sin depender de programas caros ni de un experto en sonido y video.</p>
+      <p>Creemos que la tecnología en la iglesia debe servir y no distraer: cuando la letra aparece a tiempo, el versículo se lee claro y los avisos llegan sin interrumpir, la gente puede concentrarse en lo importante, que es adorar a Dios y escuchar Su Palabra.</p>
+      <p>Por eso JDTheater busca ser sencillo para el voluntario que lo usa por primera vez, confiable el domingo en la mañana, y lo bastante completo para conciertos, conferencias y eventos.</p>
+    </div>
+    <blockquote class="aparece">“Hágase todo decentemente y con orden.”<cite>1 Corintios 14:40</cite></blockquote>
+  </div>
+</section>
+
+<!-- PREGUNTAS -->
+<section id="preguntas">
+  <div class="contenedor">
+    <div class="centro"><div class="antetitulo">Preguntas frecuentes</div><h2>Lo que más nos preguntan</h2></div>
+    <div class="preguntas" style="margin-top:34px">
+      <details><summary>¿Cuánto cuesta?</summary><p>Nada. JDTheater es gratis para iglesias, ministerios y eventos. Si te bendice, puedes apoyar el proyecto con una donación voluntaria.</p></details>
+      <details><summary>¿Qué computadora necesito?</summary><p>Una computadora con Windows 10 u 11. Para varias pantallas, conecta los monitores o proyectores que necesites.</p></details>
+      <details><summary>Windows dice “Windows protegió su PC”. ¿Es seguro?</summary><p>Sí. Ese aviso sale con programas nuevos que aún no son muy conocidos. Toca “Más información” y luego “Ejecutar de todas formas”.</p></details>
+      <details><summary>¿Puedo usar mis presentaciones de Canva o PowerPoint?</summary><p>Sí. De Canva, descárgala como “PDF estándar” y ábrela en Medios. Si tiene animaciones, descárgala como video MP4. Los archivos de PowerPoint se abren directo.</p></details>
+      <details><summary>¿Necesita internet?</summary><p>No. Funciona sin internet. Solo lo usa para avisarte si hay una versión nueva, y el teléfono se conecta por el Wi-Fi del lugar.</p></details>
+      <details><summary>¿Cómo se actualiza?</summary><p>Cuando hay una versión nueva, aparece un aviso en el programa. Tocas “Actualizar ahora” y se instala en segundos, sin perder tus canciones ni ajustes.</p></details>
+      <details><summary>¿Trae canciones?</summary><p>Trae algunas de ejemplo y el himno “¡Santo! ¡Santo! ¡Santo!” (dominio público). Las letras de tu iglesia las agregas tú, copiándolas y pegándolas.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- APOYAR -->
+<section class="funciones" id="apoyar">
+  <div class="contenedor">
+    <div class="centro"><div class="antetitulo">Sé parte</div><h2>Ayúdanos a mejorar JDTheater</h2><p class="intro">Tus ideas y tu apoyo hacen que esta herramienta llegue a más iglesias.</p></div>
+    <div class="apoyo">
+      <div class="tarjeta aparece"><div class="ico">💡</div><h3>Envía una sugerencia</h3><p>¿Se te ocurrió algo que le falta? ¿Encontraste un error? Cuéntanos: leemos cada mensaje.</p>
+        <a class="btn azul" data-enlace="sugerencias" href="#">Enviar sugerencia</a></div>
+      <div class="tarjeta donar aparece"><div class="ico">❤</div><h3>Apoya el proyecto</h3><p>JDTheater es gratis. Una donación voluntaria ayuda a mantenerlo y a seguir agregando funciones.</p>
+        <a class="btn oro" data-enlace="donar" href="#">Donar</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- DESCARGA -->
+<section class="descarga" id="descargar">
+  <div class="contenedor">
+    <img class="ico-grande" src="icono.svg" alt="">
+    <h2>Descarga JDTheater</h2>
+    <p class="intro" style="margin:0 auto 28px">Gratis para tu iglesia. Instálalo en minutos.</p>
+    <a class="btn oro grande" data-enlace="descargar" href="#">⬇ Descargar para Windows</a>
+    <div class="nota">Versión <span id="version"></span> · Windows 10 y 11 · No necesita internet para funcionar</div>
+  </div>
+</section>
+
+<footer>
+  <div class="contenedor">
+    <a class="logo" href="#" style="font-size:17px"><b>JD</b><span>THE<img class="a" src="logo-a.svg" alt="A">TER</span></a>
+    <span>© <span id="anio"></span> JDTheater · Hecho con cariño para servir a la iglesia.</span>
+    <div class="der"><a data-enlace="sugerencias" href="#">Sugerencias</a><a data-enlace="donar" href="#">Donar</a><a data-enlace="correo" href="#">Contacto</a></div>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script>
+  // Enlaces desde config.js (si falta uno, el botón dice "Próximamente")
+  const C = window.JDT_WEB || {};
+  document.querySelectorAll('[data-enlace]').forEach(a => {
+    const clave = a.dataset.enlace;
+    const url = clave === 'correo' ? (C.correo ? 'mailto:' + C.correo : '') : C[clave];
+    if (url) {
+      a.href = url;
+      if (!url.startsWith('mailto:')) { a.target = '_blank'; a.rel = 'noopener'; }
+    } else if (clave === 'descargar' && a.getAttribute('href') === '#descargar') {
+      // el botón de arriba baja a la sección de descarga
+    } else if (clave === 'correo') {
+      a.remove();
+    } else {
+      a.classList.add('pronto');
+      a.removeAttribute('href');
+      a.title = 'Próximamente';
+      if (a.classList.contains('btn')) a.textContent += ' · próximamente';
+    }
+  });
+  document.getElementById('version').textContent = C.version || '';
+  document.getElementById('anio').textContent = new Date().getFullYear();
+
+  // Animación suave al bajar
+  const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('ver'); obs.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll('.aparece').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

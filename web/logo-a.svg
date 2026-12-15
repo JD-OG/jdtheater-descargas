@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 50">
+  <!-- La "Λ" de THEΛTER: un haz de luz con el foco arriba y el escenario abajo (en vez de la rayita) -->
+  <defs>
+    <linearGradient id="h" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe7a3" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#ffc94d" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="e" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffd76a" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#ffd76a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="f" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".4" stop-color="#fff3c4" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#ffd76a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="22" cy="46.5" rx="21" ry="3.5" fill="url(#e)"/>
+  <path d="M22 6 L37 46 L7 46 Z" fill="url(#h)"/>
+  <path d="M6 47 L22 5 L38 47" fill="none" stroke="#ffd76a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="22" cy="5" r="7" fill="url(#f)"/>
+  <circle cx="22" cy="5" r="2.6" fill="#fff"/>
+</svg>
