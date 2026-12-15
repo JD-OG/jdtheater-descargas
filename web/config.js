@@ -7,7 +7,7 @@ window.JDT_WEB = {
 
   // Descarga del instalador. Ejemplo (GitHub):
   // 'https://github.com/TU_USUARIO/jdtheater-descargas/releases/latest'
-  descargar: 'https://github.com/JD-OG/jdtheater-descargas/releases/latest',
+  descargar: 'https://github.com/JD-OG/jdtheater-descargas/releases/latest/download/JDTheater-setup.exe',
 
   // Formulario de sugerencias (Google Forms, Tally…). Ejemplo:
   // 'https://forms.gle/xxxxxxxx'

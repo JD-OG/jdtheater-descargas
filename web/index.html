@@ -384,7 +384,13 @@
     const url = clave === 'correo' ? (C.correo ? 'mailto:' + C.correo : '') : C[clave];
     if (url) {
       a.href = url;
-      if (!url.startsWith('mailto:')) { a.target = '_blank'; a.rel = 'noopener'; }
+      if (clave === 'descargar') {
+        a.setAttribute('download', '');
+        a.addEventListener('click', () => {
+          const n = document.querySelector('#descargar .nota');
+          n.innerHTML = '✅ <b>La descarga empezó.</b> Abre el archivo cuando termine. Si Windows dice “Windows protegió su PC”, toca <b>Más información → Ejecutar de todas formas</b>.';
+        });
+      } else if (!url.startsWith('mailto:')) { a.target = '_blank'; a.rel = 'noopener'; }
     } else if (clave === 'descargar' && a.getAttribute('href') === '#descargar') {
       // el botón de arriba baja a la sección de descarga
     } else if (clave === 'correo') {
