@@ -23,3 +23,5 @@ Requisitos: Windows 10 u 11.
 
 ---
 © 2026 JDTheater. Todos los derechos reservados. Uso gratuito para iglesias y eventos.
+
+🌐 Página web: https://jdtheater-descargas.netlify.app/
