@@ -3,7 +3,7 @@
 //  Si un enlace está vacío (""), su botón dice "Próximamente".
 // ================================================================
 window.JDT_WEB = {
-  version: '1.2.6',
+  version: '1.3.0',
 
   // Descarga del instalador. Ejemplo (GitHub):
   // 'https://github.com/TU_USUARIO/jdtheater-descargas/releases/latest'

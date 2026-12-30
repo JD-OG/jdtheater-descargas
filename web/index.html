@@ -183,9 +183,38 @@
   .aparece { opacity: 0; transform: translateY(18px); transition: opacity .7s, transform .7s; }
   .aparece.ver { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .aparece { opacity: 1; transform: none; } html { scroll-behavior: auto; } }
+
+  .ic { width: 1.25em; height: 1.25em; vertical-align: -.27em; flex: none; }
+  .btn.oro, .px.az { --luz: currentColor; }
 </style>
 </head>
 <body>
+<!-- Iconos propios de JDTheater -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="ic-apoyo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path style="stroke:var(--luz,#ffd76a)" d="M12 20S4 15.2 4 9.4A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 8 2.2C20 15.2 12 20 12 20z"/></g></symbol>
+<symbol id="ic-biblia" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 20.5H7a2.5 2.5 0 0 1 0-5h11.5v-12H7A2.5 2.5 0 0 0 4.5 6v12M18.5 15.5v5"/><path style="stroke:var(--luz,#ffd76a)" d="M11.6 6v6.4M9.4 8.2h4.4"/></g></symbol>
+<symbol id="ic-buscar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path style="stroke:var(--luz,#ffd76a)" d="M15.4 15.4l5 5"/></g></symbol>
+<symbol id="ic-cancion" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h9M4 10.5h6.5M4 15h5"/><circle style="stroke:var(--luz,#ffd76a)" cx="15" cy="17" r="2.6"/><path style="stroke:var(--luz,#ffd76a)" d="M17.6 17V6l3 1.8"/></g></symbol>
+<symbol id="ic-cerrar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></g></symbol>
+<symbol id="ic-derecha" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5.5 16 12l-6.5 6.5"/></g></symbol>
+<symbol id="ic-descargar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.6l4.5 4.5 4.5-4.5"/><path style="stroke:var(--luz,#ffd76a)" d="M5 20h14"/></g></symbol>
+<symbol id="ic-diapositivas" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="10.5" rx="2"/><path d="M3.8 19h4.4M15.8 19h4.4"/><path style="stroke:var(--luz,#ffd76a)" d="M9.8 19h4.4"/></g></symbol>
+<symbol id="ic-extras" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/><circle style="stroke:var(--luz,#ffd76a)" cx="16.75" cy="7.25" r="3.25"/></g></symbol>
+<symbol id="ic-grabar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.4" style="fill:var(--rec,#ff3b4e);stroke:none"/></g></symbol>
+<symbol id="ic-idea" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 16.8c0-2.2-3-3.3-3-7.1a6 6 0 0 1 12 0c0 3.8-3 4.9-3 7.1z"/><path style="stroke:var(--luz,#ffd76a)" d="M10 20.3h4"/></g></symbol>
+<symbol id="ic-izquierda" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 8 12l6.5 6.5"/></g></symbol>
+<symbol id="ic-medios" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="14" height="11.5" rx="2"/><path d="M7 4.5h12a2 2 0 0 1 2 2V15"/><path style="stroke:var(--luz,#ffd76a)" d="M8.4 11.2v5.1l4.3-2.55z"/></g></symbol>
+<symbol id="ic-mensaje" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h14A1.5 1.5 0 0 1 20.5 6v9a1.5 1.5 0 0 1-1.5 1.5h-8l-4 4v-4H5A1.5 1.5 0 0 1 3.5 15V6A1.5 1.5 0 0 1 5 4.5z"/><path style="stroke:var(--luz,#ffd76a)" d="M8 9h8M8 12.4h4.5"/></g></symbol>
+<symbol id="ic-microfono" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/><path style="stroke:var(--luz,#ffd76a)" d="M8.8 21h6.4"/></g></symbol>
+<symbol id="ic-musica" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="17.5" r="2.6"/><circle cx="17" cy="15.5" r="2.6"/><path d="M9.6 17.5V7.2M19.6 15.5V5.2"/><path style="stroke:var(--luz,#ffd76a)" d="M9.6 7.2l10-2"/></g></symbol>
+<symbol id="ic-negro" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.2"/><path style="stroke:var(--luz,#ffd76a)" d="M4 21 20 3"/></g></symbol>
+<symbol id="ic-pantalla" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M12 16.5v3"/><path style="stroke:var(--luz,#ffd76a)" d="M8.5 19.8h7"/></g></symbol>
+<symbol id="ic-proyectar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 18.5 12 5l6.8 13.5"/><path style="stroke:var(--luz,#ffd76a)" d="M3.8 20.5h16.4"/><circle style="fill:var(--luz,#ffd76a);stroke:none" cx="12" cy="4.6" r="2.1"/></g></symbol>
+<symbol id="ic-ruleta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 6v15M5.5 9.75l13 7.5M5.5 17.25l13-7.5"/><path style="fill:var(--luz,#ffd76a);stroke:none" d="M9.4 2h5.2L12 6.6z"/></g></symbol>
+<symbol id="ic-telefono" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path style="stroke:var(--luz,#ffd76a)" d="M10.7 17.8h2.6"/></g></symbol>
+<symbol id="ic-texto" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7.5V5h14v2.5M12 5v11M9.7 16h4.6"/><path style="stroke:var(--luz,#ffd76a)" d="M6.5 20h11"/></g></symbol>
+</svg>
+
 
 <header class="barra">
   <div class="contenedor">
@@ -208,7 +237,7 @@
       <h1>Proyecta la alabanza y la Palabra <em>con calidad y en orden.</em></h1>
       <p>JDTheater muestra letras, la Biblia, videos y presentaciones en las pantallas de tu iglesia. Es sencillo para el voluntario nuevo y lo bastante completo para conciertos y conferencias.</p>
       <div class="acciones">
-        <a class="btn oro grande" data-enlace="descargar" href="#descargar">⬇ Descargar gratis</a>
+        <a class="btn oro grande" data-enlace="descargar" href="#descargar"><svg class="ic" aria-hidden="true"><use href="#ic-descargar"/></svg> Descargar gratis</a>
         <a class="btn grande" href="#funciones">Ver qué hace</a>
       </div>
       <div class="datos"><span>Gratis para iglesias</span><span>Windows 10 y 11</span><span>En español</span></div>
@@ -230,15 +259,15 @@
     <h2>Todo lo que necesita un culto, en un solo lugar</h2>
     <p class="intro">Sin programas caros ni complicados. Lo abres, eliges y proyectas.</p>
     <div class="rejilla">
-      <div class="tarjeta aparece"><div class="ico">🎵</div><h3>Canciones</h3><p>Pega la letra y se divide sola en diapositivas. El nombre de la canción aparece pequeño abajo.</p></div>
-      <div class="tarjeta aparece"><div class="ico">📖</div><h3>Biblia</h3><p>Escribe “Juan 3:16” o “Sal 23” y listo. Incluye la Reina-Valera 1909, y puedes agregar otras versiones.</p></div>
-      <div class="tarjeta aparece"><div class="ico">🎞</div><h3>Fotos, videos y presentaciones</h3><p>Imágenes, videos, PDF, PowerPoint y presentaciones de Canva. Se usan desde donde están, sin copiarlos.</p></div>
-      <div class="tarjeta aparece"><div class="ico">🖥</div><h3>Varias pantallas</h3><p>Una para el público, otra para el streaming… cada una con lo suyo. Se abren solas en su monitor o proyector.</p></div>
-      <div class="tarjeta aparece"><div class="ico">🎤</div><h3>Monitor del predicador</h3><p>Hora, lo que está en pantalla, avisos del equipo (“Quedan 5 minutos”) y los anuncios de la semana.</p></div>
-      <div class="tarjeta aparece"><div class="ico">📱</div><h3>Control desde el teléfono</h3><p>Pasa diapositivas, busca canciones y manda avisos desde el celular, también acostado. Compatible con Stream Deck.</p></div>
-      <div class="tarjeta aparece"><div class="ico">✎</div><h3>Textos y anuncios</h3><p>Escribe cualquier mensaje para el público, o arma la agenda de la semana con fecha, hora, lugar y encargados.</p></div>
-      <div class="tarjeta aparece"><div class="ico">🎡</div><h3>Ruleta y cronómetro</h3><p>Ruleta para rifas y turnos, y cuenta regresiva antes de empezar. Todo personalizable.</p></div>
-      <div class="tarjeta aparece"><div class="ico">⏺</div><h3>Música y grabación</h3><p>Música de fondo que se desvanece suave, y graba el audio de la prédica para compartirla.</p></div>
+      <div class="tarjeta aparece"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#ic-cancion"/></svg></div><h3>Canciones</h3><p>Pega la letra y se divide sola en diapositivas. El nombre de la canción aparece pequeño abajo.</p></div>
+      <div class="tarjeta aparece"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#ic-biblia"/></svg></div><h3>Biblia</h3><p>Escribe “Juan 3:16” o “Sal 23” y listo. Incluye la Reina-Valera 1909, y puedes agregar otras versiones.</p></div>
+      <div class="tarjeta aparece"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#ic-medios"/></svg></div><h3>Fotos, videos y presentaciones</h3><p>Imágenes, videos, PDF, PowerPoint y presentaciones de Canva. Se usan desde donde están, sin copiarlos.</p></div>
+      <div class="tarjeta aparece"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#ic-pantalla"/></svg></div><h3>Varias pantallas</h3><p>Una para el público, otra para el streaming… cada una con lo suyo. Se abren solas en su monitor o proyector.</p></div>
+      <div class="tarjeta aparece"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#ic-microfono"/></svg></div><h3>Monitor del predicador</h3><p>Hora, lo que está en pantalla, avisos del equipo (“Quedan 5 minutos”) y los anuncios de la semana.</p></div>
+      <div class="tarjeta aparece"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#ic-telefono"/></svg></div><h3>Control desde el teléfono</h3><p>Pasa diapositivas, busca canciones y manda avisos desde el celular, también acostado. Compatible con Stream Deck.</p></div>
+      <div class="tarjeta aparece"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#ic-texto"/></svg></div><h3>Textos y anuncios</h3><p>Escribe cualquier mensaje para el público, o arma la agenda de la semana con fecha, hora, lugar y encargados.</p></div>
+      <div class="tarjeta aparece"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#ic-ruleta"/></svg></div><h3>Ruleta y cronómetro</h3><p>Ruleta para rifas y turnos, y cuenta regresiva antes de empezar. Todo personalizable.</p></div>
+      <div class="tarjeta aparece"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#ic-musica"/></svg></div><h3>Música y grabación</h3><p>Música de fondo que se desvanece suave, y graba el audio de la prédica para compartirla.</p></div>
     </div>
   </div>
 </section>
@@ -254,11 +283,11 @@
         <div class="marco">
           <img src="capturas/panel.jpg" alt="Panel de JDTheater" onerror="this.remove()">
           <div class="ilus panel-i">
-            <div class="cab"><b style="color:#fff">JD</b><span style="letter-spacing:.2em;color:#d7dcec">THEΛTER</span><div class="px" style="margin-left:auto">✨ Extras</div><div class="px">⏺ Grabar</div><div class="px">📱 Teléfono</div><div class="px az">▶ Abrir pantallas</div></div>
+            <div class="cab"><b style="color:#fff">JD</b><span style="letter-spacing:.2em;color:#d7dcec">THEΛTER</span><div class="px" style="margin-left:auto"><svg class="ic" aria-hidden="true"><use href="#ic-extras"/></svg> Extras</div><div class="px"><svg class="ic" aria-hidden="true"><use href="#ic-grabar"/></svg> Grabar</div><div class="px"><svg class="ic" aria-hidden="true"><use href="#ic-telefono"/></svg> Teléfono</div><div class="px az"><svg class="ic" aria-hidden="true"><use href="#ic-proyectar"/></svg> Abrir pantallas</div></div>
             <div class="cuerpo">
               <div class="col"><div class="it sel">Eres mi roca</div></div>
               <div class="col"><div class="dp"><small>Estrofa 1</small>Cuando sale el sol de la mañana…</div><div class="dp vivo"><small>Coro</small>Eres mi roca, mi refugio y mi canción…</div><div class="dp"><small>Estrofa 2</small>En la tormenta tú me sostienes…</div></div>
-              <div class="col"><div class="mini">Eres mi roca, mi refugio…</div><div class="bts"><div>◀ Anterior</div><div>Siguiente ▶</div><div>Quitar</div><div>Negro</div></div></div>
+              <div class="col"><div class="mini">Eres mi roca, mi refugio…</div><div class="bts"><div><svg class="ic" aria-hidden="true"><use href="#ic-izquierda"/></svg> Anterior</div><div>Siguiente <svg class="ic" aria-hidden="true"><use href="#ic-derecha"/></svg></div><div>Quitar</div><div>Negro</div></div></div>
             </div>
           </div>
         </div>
@@ -283,8 +312,8 @@
         <div class="marco">
           <img src="capturas/telefono.jpg" alt="Control desde el teléfono" onerror="this.remove()">
           <div class="ilus tel"><div class="cel">
-            <div class="izq"><div class="act">Eres mi roca, mi refugio y mi canción…</div><div class="gr"><div>◀</div><div>Siguiente ▶</div></div><div class="dos"><div>✕ Quitar texto</div><div>⬛ Negro</div></div><div class="dos"><div style="grid-column:1/-1">⏺ Grabar prédica</div></div></div>
-            <div class="der"><div class="t"><span>📜 Diapositivas</span><span>🔎 Buscar</span><span>💬 Aviso</span></div><div class="d">Cuando sale el sol de la mañana…</div><div class="d vivo">Eres mi roca, mi refugio…</div><div class="d">En la tormenta tú me sostienes…</div></div>
+            <div class="izq"><div class="act">Eres mi roca, mi refugio y mi canción…</div><div class="gr"><div><svg class="ic" aria-hidden="true"><use href="#ic-izquierda"/></svg></div><div>Siguiente <svg class="ic" aria-hidden="true"><use href="#ic-derecha"/></svg></div></div><div class="dos"><div><svg class="ic" aria-hidden="true"><use href="#ic-cerrar"/></svg> Quitar texto</div><div><svg class="ic" aria-hidden="true"><use href="#ic-negro"/></svg> Negro</div></div><div class="dos"><div style="grid-column:1/-1"><svg class="ic" aria-hidden="true"><use href="#ic-grabar"/></svg> Grabar prédica</div></div></div>
+            <div class="der"><div class="t"><span><svg class="ic" aria-hidden="true"><use href="#ic-diapositivas"/></svg> Diapositivas</span><span><svg class="ic" aria-hidden="true"><use href="#ic-buscar"/></svg> Buscar</span><span><svg class="ic" aria-hidden="true"><use href="#ic-mensaje"/></svg> Aviso</span></div><div class="d">Cuando sale el sol de la mañana…</div><div class="d vivo">Eres mi roca, mi refugio…</div><div class="d">En la tormenta tú me sostienes…</div></div>
           </div></div>
         </div>
         <figcaption><b>Desde el teléfono.</b> Con el mismo Wi-Fi y un código QR. También funciona en horizontal.</figcaption>
@@ -348,9 +377,9 @@
   <div class="contenedor">
     <div class="centro"><div class="antetitulo">Sé parte</div><h2>Ayúdanos a mejorar JDTheater</h2><p class="intro">Tus ideas y tu apoyo hacen que esta herramienta llegue a más iglesias.</p></div>
     <div class="apoyo">
-      <div class="tarjeta aparece"><div class="ico">💡</div><h3>Envía una sugerencia</h3><p>¿Se te ocurrió algo que le falta? ¿Encontraste un error? Cuéntanos: leemos cada mensaje.</p>
+      <div class="tarjeta aparece"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#ic-idea"/></svg></div><h3>Envía una sugerencia</h3><p>¿Se te ocurrió algo que le falta? ¿Encontraste un error? Cuéntanos: leemos cada mensaje.</p>
         <a class="btn azul" data-enlace="sugerencias" href="#">Enviar sugerencia</a></div>
-      <div class="tarjeta donar aparece"><div class="ico">❤</div><h3>Apoya el proyecto</h3><p>JDTheater es gratis. Una donación voluntaria ayuda a mantenerlo y a seguir agregando funciones.</p>
+      <div class="tarjeta donar aparece"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#ic-apoyo"/></svg></div><h3>Apoya el proyecto</h3><p>JDTheater es gratis. Una donación voluntaria ayuda a mantenerlo y a seguir agregando funciones.</p>
         <a class="btn oro" data-enlace="donar" href="#">Donar</a></div>
     </div>
   </div>
@@ -362,7 +391,7 @@
     <img class="ico-grande" src="icono.svg" alt="">
     <h2>Descarga JDTheater</h2>
     <p class="intro" style="margin:0 auto 28px">Gratis para tu iglesia. Instálalo en minutos.</p>
-    <a class="btn oro grande" data-enlace="descargar" href="#">⬇ Descargar para Windows</a>
+    <a class="btn oro grande" data-enlace="descargar" href="#"><svg class="ic" aria-hidden="true"><use href="#ic-descargar"/></svg> Descargar para Windows</a>
     <div class="nota">Versión <span id="version"></span> · Windows 10 y 11 · No necesita internet para funcionar</div>
   </div>
 </section>
@@ -388,7 +417,7 @@
         a.setAttribute('download', '');
         a.addEventListener('click', () => {
           const n = document.querySelector('#descargar .nota');
-          n.innerHTML = '✅ <b>La descarga empezó.</b> Abre el archivo cuando termine. Si Windows dice “Windows protegió su PC”, toca <b>Más información → Ejecutar de todas formas</b>.';
+          n.innerHTML = '<b>La descarga empezó.</b> Abre el archivo cuando termine. Si Windows dice “Windows protegió su PC”, toca <b>Más información → Ejecutar de todas formas</b>.';
         });
       } else if (!url.startsWith('mailto:')) { a.target = '_blank'; a.rel = 'noopener'; }
     } else if (clave === 'descargar' && a.getAttribute('href') === '#descargar') {
